@@ -1,10 +1,10 @@
-/* Interim styling from the draft. Replaced by the chosen design direction. */
+/* Shared styles for the restaurant services pages (FI and EN). Plain version. */
 .wrap {
   --ink: #1d1d1b;
   --muted: #5f5f5a;
   --line: #e4e2dc;
   --accent: #2f5d50;
-  --bg: #fbfaf7;
+  --bg: #fff;
 
   max-width: 720px;
   margin: 0 auto;
@@ -59,32 +59,51 @@
   outline-offset: 2px;
 }
 
-.langNav {
+/* ===== Language toggle ===== */
+.langToggle {
   display: flex;
   justify-content: flex-end;
-  gap: 16px;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
   font-family: system-ui, sans-serif;
   font-size: 14px;
+  letter-spacing: 0.04em;
 }
 
-.langNav a {
+.wrap .langToggle li {
+  margin: 0;
+}
+
+.langToggle a,
+.langToggle span {
+  display: inline-block;
+  min-width: 44px;
+  padding: 10px 8px;
+  text-align: center;
+  border-radius: 4px;
+}
+
+.wrap .langToggle a {
   color: var(--muted);
+  text-decoration: none;
+}
+
+.wrap .langToggle a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.langToggle span[aria-current] {
+  color: var(--ink);
+  font-weight: 700;
 }
 
 .lead {
   font-size: 1.15rem;
   color: var(--muted);
   margin-bottom: 24px;
-}
-
-.langBlock {
-  scroll-margin-top: 16px;
-}
-
-.langBlock + .langBlock {
-  margin-top: 80px;
-  padding-top: 32px;
-  border-top: 3px solid var(--line);
 }
 
 /* ===== Google Form embed ===== */

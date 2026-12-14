@@ -1,4 +1,4 @@
-import styles from "./page.module.css";
+import styles from "./services.module.css";
 
 // Google Form for booking the free admin walkthrough. Used in both language sections.
 const FORM_ID =

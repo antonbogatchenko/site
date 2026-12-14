@@ -1,0 +1,41 @@
+/* Global base for the restaurant services pages only. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: #1d1d1b;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+/* Smooth switch between the Finnish and English pages (same-site page
+   loads). Browsers without view transitions just load the page normally. */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 250ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}

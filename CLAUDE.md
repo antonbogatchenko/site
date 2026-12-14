@@ -5,7 +5,7 @@ Anton Bogatchenko's existing website (Helsinki) is a photography portfolio.
 Repo: github.com/antonbogatchenko/site. Live at antonbogatchenko.com.
 
 ## The task: a restaurant services page
-- We are building one new page: restaurant back-office and management services, at /ravintolapalvelut/, plus its privacy notice at /tietosuoja/.
+- We are building one new page: restaurant back-office and management services, plus its privacy notice. Each has a Finnish and an English version.
 - Audience: restaurant owners and managers in Finland.
 - The services page has nothing to do with photography. It is a separate offer that only lives on the same domain.
   - It gets its own link, which Anton shares directly. The photography site does not link to it.
@@ -22,7 +22,9 @@ Repo: github.com/antonbogatchenko/site. Live at antonbogatchenko.com.
 - `npm run build` must pass, and out/ must work as static files with trailing slashes (e.g. /tietosuoja/index.html).
 - Two root layouts, so the services pages share nothing visible with the photography site:
   - `src/app/(photo)/`: the existing photography site (home, 404), unchanged apart from the move.
-  - `src/app/(services)/`: /ravintolapalvelut/ and /tietosuoja/, with their own layout (`lang="fi"`, no portfolio footer, no web fonts) and `services.css`.
+  - `src/app/(services)/`: Finnish pages, layout with `lang="fi"`.
+  - `src/app/(services-en)/`: English pages under /en/, layout with `lang="en"`.
+  - `src/app/_services/`: shared parts for both languages (styles, booking form, FI/EN toggle, footer, root `<html>`). No portfolio footer, no web fonts.
   - `src/app/global-not-found.tsx` (with `experimental.globalNotFound` in next.config.ts) keeps the site-wide 404.html the same as before.
 
 ## Git and publishing
@@ -42,12 +44,16 @@ Repo: github.com/antonbogatchenko/site. Live at antonbogatchenko.com.
 - Never invent facts, numbers, clients, testimonials or quotes. No prices anywhere. If something is missing, ask.
 
 ## Pages
-- New pages: /ravintolapalvelut/ (services) and /tietosuoja/ (privacy): built from drafts/ on `website-drafts`.
+- New pages, built from drafts/ on `website-drafts`. One language per page; Finnish is the default.
+  | Page | Finnish (default) | English |
+  |---|---|---|
+  | Services | /ravintolapalvelut/ | /en/restaurant-services/ |
+  | Privacy notice | /tietosuoja/ | /en/privacy/ |
+  - A FI | EN toggle at the top of each page links to the same page in the other language. Plain links (work without JavaScript), with a fade via CSS view transitions.
   - Never link them from the photography pages. Keep `robots: { index: false }` until Anton says go (planned launch 7–13 Jan 2027).
-  - Finnish first, English second. Set `lang="fi"` / `lang="en"` on each section.
-  - Services page keeps a clearly marked slot for a Google Form iframe.
-  - The privacy notice keeps its [to confirm] items visible.
+  - Both services pages embed the same bilingual Google Form, with a fallback link.
   - Keep the privacy address exactly /tietosuoja/: the Google Form links to it.
+  - The Google Workspace [to confirm] line was removed from the privacy notice at Anton's request (Dec 2026). Don't add it back.
 - Existing pages, galleries and captions stay as they are.
 
 ## Writing
