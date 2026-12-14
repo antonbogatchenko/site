@@ -9,6 +9,7 @@ Finnish holidays to plan around: 24–26 Dec, 1 Jan, Loppiainen 6 Jan.
 - Google Form embedded and fits without scrolling inside it.
 - The services pages have their own layout. The photography site is unchanged.
 - Everything is `noindex` and unlinked, on the `redesign` branch.
+- Milestones are in Anton's Google Calendar as all-day "Website M1…M7" events (added 14 Dec, marked free).
 
 ## Milestones
 
